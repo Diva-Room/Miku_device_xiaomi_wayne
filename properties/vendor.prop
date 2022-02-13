@@ -102,7 +102,6 @@ persist.vendor.imx376_sunny.low.lux=290
 vendor.video.disable.ubwc=1
 
 # Display
-debug.sf.disable_backpressure=1
 debug.sf.enable_hwc_vds=1
 debug.sf.layer_caching_active_layer_timeout_ms=1000
 debug.sf.predict_hwc_composition_strategy=0
