@@ -178,3 +178,6 @@ ro.soc.model=SDM660
 
 # Time
 persist.vendor.delta_time.enable=true
+
+# USB
+vendor.usb.device=a800000.ssusb
