@@ -1268,7 +1268,7 @@ system_ext/lib64/vendor.qti.ims.callinfo@1.0.so|aae3d1a0f771336d0c1a54bf718d38ed
 system_ext/lib64/vendor.qti.ims.factory@1.0.so|8fbd843847746bee294b98534d5c11f3be4514c0
 system_ext/lib64/vendor.qti.ims.rcsconfig@1.0.so|0720f3bf9f85be79df9fb7ee2c264e00ca9843ed
 system_ext/lib64/vendor.qti.imsrtpservice@3.0.so|a02b9e9b01dc0692ab1945112a2506fe58f1a990
--system_ext/priv-app/ims/ims.apk|10cd01027f4e2f62dab91afa831ef2ea006f94f6|910e958e76b14ef4e6c1f32b1bf1668be9d1f3d6
+-system_ext/priv-app/ims/ims.apk|10cd01027f4e2f62dab91afa831ef2ea006f94f6|bea7bb74b63e0f8a73d5cc7e52cd7bf7c808ed31
 vendor/bin/ims_rtp_daemon|ec805e6eb6540b793b85b4ed529e111826310ef7
 vendor/bin/imsdatadaemon|3b25c03cef374507f21a0e2c84aee17632a89180
 vendor/bin/imsqmidaemon|481387dd4c1da2ec6620e468cd43d19a0304f777
