@@ -135,7 +135,8 @@ PRODUCT_PACKAGES += \
 
 # Fingerprint
 PRODUCT_PACKAGES += \
-    android.hardware.biometrics.fingerprint@2.1-service.wayne
+    android.hardware.biometrics.fingerprint@2.1-service.wayne \
+    vendor.goodix.hardware.fingerprint@1.0.vendor
 
 # Fwk detect
 PRODUCT_PACKAGES += \
