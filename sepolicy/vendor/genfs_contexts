@@ -40,6 +40,9 @@ genfscon sysfs /devices/platform/soc/soc:qcom,mincpubw                          
 # SSR
 genfscon sysfs /devices/platform/soc/soc:qcom,kgsl-hyp/subsys3/name                                                                              u:object_r:sysfs_ssr:s0
 
+# USB
+genfscon sysfs /devices/platform/soc/a800000.ssusb/usb_data_enabled                                                                              u:object_r:sysfs_usb:s0
+
 # Wakeup
 genfscon sysfs /devices/platform/soc/soc:fpc1020/wakeup                                                                                          u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/platform/soc/soc:goodix_fp/wakeup                                                                                        u:object_r:sysfs_wakeup:s0
