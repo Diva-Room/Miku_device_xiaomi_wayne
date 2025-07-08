@@ -19,6 +19,9 @@ bluetooth.profile.sap.server.enabled=true
 ro.charger.disable_init_blank=true
 ro.charger.enable_suspend=true
 
+# eBPF
+ro.bpf.kver_override=5.10.239
+
 # LMKD
 ro.lmk.low=1001
 ro.lmk.medium=800
