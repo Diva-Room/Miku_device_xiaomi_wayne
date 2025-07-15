@@ -19,55 +19,36 @@ namespace ir {
 namespace V1_0 {
 namespace implementation {
 
-typedef struct ir_device {
-    const std::string name;
-    const std::string device_path;
-} ir_device_t;
-
-const static ir_device_t devices[] = {
-    {"lirc", "/dev/lirc0"},
-    {"spi", "/dev/spidev7.1"},
-};
-
 ConsumerIr::ConsumerIr() : mDevice(nullptr) {
-    const hw_module_t *hw_module;
-    int ret;
+    const hw_module_t* hw_module = nullptr;
+    int ret = 0;
 
-    for (auto& [name, device_path] : devices) {
-        hw_module = NULL;
-        ret = 0;
+    const std::string name = "spi";
+    const std::string device_path = "/dev/spidev7.1";
 
-        if (access(device_path.c_str(), F_OK) == -1)
-            continue;
-
-        ret = hw_get_module_by_class(CONSUMERIR_HARDWARE_MODULE_ID, name.c_str(), &hw_module);
-        if (ret != 0) {
-            LOG(ERROR) << "hw_get_module " CONSUMERIR_HARDWARE_MODULE_ID " (class "
-                       << name << ") failed: " << ret;
-            continue;
-        }
-        ret = hw_module->methods->open(hw_module, CONSUMERIR_TRANSMITTER,
-                (hw_device_t **) &mDevice);
-        if (ret < 0) {
-            LOG(ERROR) << "Can't open consumer IR transmitter (class " << name
-                       << "), error: " << ret;
-            mDevice = nullptr;
-            continue;
-        }
-        break;
+    if (access(device_path.c_str(), F_OK) == -1) {
+        LOG(FATAL) << "Device path " << device_path << " does not exist";
     }
 
-    if (mDevice == nullptr) {
-        LOG(FATAL) << "Could not find a working ConsumerIR HAL";
+    ret = hw_get_module_by_class(CONSUMERIR_HARDWARE_MODULE_ID, name.c_str(), &hw_module);
+    if (ret != 0) {
+        LOG(FATAL) << "hw_get_module " CONSUMERIR_HARDWARE_MODULE_ID " (class "
+                   << name << ") failed: " << ret;
+    }
+
+    ret = hw_module->methods->open(hw_module, CONSUMERIR_TRANSMITTER,
+                                   (hw_device_t**)&mDevice);
+    if (ret < 0 || mDevice == nullptr) {
+        LOG(FATAL) << "Can't open consumer IR transmitter (class " << name
+                   << "), error: " << ret;
     }
 }
 
 ConsumerIr::~ConsumerIr() {
-    if (mDevice == nullptr)
-        return;
-
-    mDevice->common.close((hw_device_t *) mDevice);
-    mDevice = nullptr;
+    if (mDevice != nullptr) {
+        mDevice->common.close((hw_device_t*)mDevice);
+        mDevice = nullptr;
+    }
 }
 
 // Methods from ::android::hardware::consumerir::V1_0::IConsumerIr follow.
@@ -82,9 +63,10 @@ Return<void> ConsumerIr::getCarrierFreqs(getCarrierFreqs_cb _hidl_cb) {
         return Void();
     }
 
-    consumerir_freq_range_t *rangeAr = new consumerir_freq_range_t[len];
+    consumerir_freq_range_t* rangeAr = new consumerir_freq_range_t[len];
     bool success = (mDevice->get_carrier_freqs(mDevice, len, rangeAr) >= 0);
     if (!success) {
+        delete[] rangeAr;
         _hidl_cb(false, {});
         return Void();
     }
@@ -95,6 +77,8 @@ Return<void> ConsumerIr::getCarrierFreqs(getCarrierFreqs_cb _hidl_cb) {
         rangeVec[i].min = static_cast<uint32_t>(rangeAr[i].min);
         rangeVec[i].max = static_cast<uint32_t>(rangeAr[i].max);
     }
+
+    delete[] rangeAr;
     _hidl_cb(true, rangeVec);
     return Void();
 }
