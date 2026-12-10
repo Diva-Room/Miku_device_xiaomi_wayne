@@ -1160,16 +1160,6 @@ vendor/lib64/libmlipay@1.1.so|7d07b19faa36c62babf39a41b2baf8de370d706c|885d0c6eb
 vendor/lib64/vendor.xiaomi.hardware.mlipay@1.0.so|bc7d8a07ad566b5c0d37bfc635cdb103d6edfb9e|0c50efd87608bef2f8a06ff25913c54361383c01
 vendor/lib64/vendor.xiaomi.hardware.mlipay@1.1.so|6b43d8b37f59411fe051fb3a8649584f5af0a26c|4da590f72a24e8d6081957dbeed0c49feaa42ccc
 
-# Perf - from Zebra
-system_ext/lib/libqti-perfd-client_system.so|84da4749ff7636624e9b46cfb3ad0e79ff9d31fa
-system_ext/lib/libqti_performance.so|acc7d87b2e7f3d2feeca3342d4b70aa75e3b7b05
-system_ext/lib/vendor.qti.hardware.iop@2.0.so|9e1694c127fda978ad0424c1d31f14c3e118e198
-system_ext/lib64/libqti-perfd-client_system.so|a1591c3fb102a3292466294265b7ee77c5a2b71b
-system_ext/lib64/libqti_performance.so|a986ca09cfdfe2868c73ecfb95e51d20c5e6bb65
-system_ext/lib64/vendor.qti.hardware.iop@2.0.so|3f23328a1843260a0001c19b9c5a65f4d0b7c066
-system/lib/vendor.qti.hardware.perf2-V1-ndk.so|3fe0507c95153707f7e1e93455a9cd3da6e6cb0e
-system/lib64/vendor.qti.hardware.perf2-V1-ndk.so|e95ae5536ac97be937e3f61dcf738e670b219177
-
 # Peripheral manager - from Zebra
 vendor/bin/pm-proxy|41df355eb75dfb69b07083a37c3745dd6d084b36
 vendor/bin/pm-service|bf5ca6e5dfd398549bdd563c6e3edea12f4c027a
