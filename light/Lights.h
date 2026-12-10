@@ -20,7 +20,9 @@
 #include <aidl/android/hardware/light/BnLights.h>
 #include <hardware/hardware.h>
 #include <hardware/lights.h>
+#include <array>
 #include <map>
+#include <mutex>
 #include <sstream>
 
 namespace aidl {
@@ -36,13 +38,13 @@ class Lights : public BnLights {
 
   private:
     void setLightBacklight(int id, const HwLightState& state);
-    void setLightButtons(int id, const HwLightState& state);
     void setLightNotification(int id, const HwLightState& state);
-    void applyNotificationState(const HwLightState& state);
+    void applyNotificationState(int id, const HwLightState& state);
 
-    uint32_t max_button_brightness_;
     uint32_t max_led_brightness_;
     uint32_t max_screen_brightness_;
+    bool breathing_ = false;
+    std::mutex mLock;
 
     std::map<int, std::function<void(int id, const HwLightState&)>> mLights;
     std::vector<HwLight> mAvailableLights;
@@ -52,8 +54,6 @@ class Lights : public BnLights {
             {(int)LightType::NOTIFICATIONS, {}},
             {(int)LightType::BATTERY, {}},
     }};
-
-    std::vector<std::string> buttons_;
 };
 
 }  // namespace light

@@ -15,6 +15,7 @@
 #include <android-base/file.h>
 #include <android-base/logging.h>
 #include <unistd.h>
+#include <algorithm>
 
 namespace {
 
@@ -37,6 +38,10 @@ constexpr auto kDefaultMaxScreenBrightness = 4095;
 // Write value to path and close file.
 bool WriteToFile(const std::string& path, uint32_t content) {
     return WriteStringToFile(std::to_string(content), path);
+}
+
+bool WriteToFile(const std::string& path, const std::string& content) {
+    return WriteStringToFile(content, path);
 }
 
 uint32_t RgbaToBrightness(uint32_t color) {
@@ -85,6 +90,8 @@ std::map<int, std::function<void(int id, const HwLightState&)>> lights_{
         int id = pair.first;
         HwLight hwLight{};
         hwLight.id = id;
+        hwLight.ordinal = 0;
+        hwLight.type = static_cast<LightType>(id);
         availableLights.emplace_back(hwLight);
     }
     mAvailableLights = availableLights;
@@ -133,6 +140,7 @@ void Lights::setLightBacklight(int /*id*/, const HwLightState& state) {
 }
 
 void Lights::setLightNotification(int id, const HwLightState& state) {
+    std::lock_guard<std::mutex> lock(mLock);
     bool found = false;
     for (auto&& [cur_id, cur_state] : notif_states_) {
         if (cur_id == id) {
@@ -142,24 +150,37 @@ void Lights::setLightNotification(int id, const HwLightState& state) {
         // Fallback to battery light
         if (!found && (cur_id == (int)LightType::BATTERY || IsLit(cur_state.color))) {
             found = true;
-            LOG(DEBUG) << __func__ << ": id=" << id;
-            applyNotificationState(cur_state);
+            LOG(DEBUG) << __func__ << ": id=" << cur_id;
+            applyNotificationState(cur_id, cur_state);
         }
     }
 }
 
-void Lights::applyNotificationState(const HwLightState& state) {
-    uint32_t white_brightness = RgbaToBrightness(state.color, max_led_brightness_);
+void Lights::applyNotificationState(int id, const HwLightState& state) {
+    const bool is_lit = IsLit(state.color);
+    const bool is_charging = (id == (int)LightType::BATTERY) && (((state.color >> 16) & 0xFF) > 0);
+    const bool should_breath =
+            is_lit &&
+            ((state.flashMode == FlashMode::TIMED && state.flashOnMs > 0 && state.flashOffMs > 0) ||
+             state.flashMode == FlashMode::HARDWARE || is_charging);
 
-    // Turn off the leds (initially)
-    WriteToFile(WHITE_ATTR(breath), 0);
-
-    if (state.flashMode == FlashMode::TIMED && state.flashOnMs > 0 && state.flashOffMs > 0) {
-        // White
-        WriteToFile(WHITE_ATTR(delay_off), static_cast<uint32_t>(state.flashOffMs));
-        WriteToFile(WHITE_ATTR(delay_on), static_cast<uint32_t>(state.flashOnMs));
+    if (should_breath) {
+        if (breathing_) {
+            return;
+        }
+        WriteToFile(WHITE_ATTR(trigger), "none");
+        WriteToFile(WHITE_ATTR(brightness), 0);
         WriteToFile(WHITE_ATTR(breath), 1);
+        breathing_ = true;
     } else {
+        if (breathing_) {
+            WriteToFile(WHITE_ATTR(breath), 0);
+            breathing_ = false;
+        }
+        WriteToFile(WHITE_ATTR(trigger), "none");
+        uint32_t white_brightness =
+                is_lit ? std::max<uint32_t>(1, RgbaToBrightness(state.color, max_led_brightness_))
+                       : 0;
         WriteToFile(WHITE_ATTR(brightness), white_brightness);
     }
 }
