@@ -2,7 +2,6 @@ cc_library_shared {
     name: "android.hardware.gnss@2.1-impl-qti",
     vendor: true,
     relative_install_path: "hw",
-    sanitize: GNSS_SANITIZE,
     srcs: [
         "AGnss.cpp",
         "Gnss.cpp",
@@ -68,7 +67,6 @@ cc_binary {
     vendor: true,
     relative_install_path: "hw",
     init_rc: ["android.hardware.gnss@2.1-service-qti.rc"],
-    sanitize: GNSS_SANITIZE,
     srcs: ["service.cpp"],
 
     header_libs: [
