@@ -1,4 +1,5 @@
 allow wcnss_service vendor_shell_exec:file execute_no_trans;
 allow wcnss_service kmsg_device:chr_file { write open };
 
-get_prop(wcnss_service, cnss_prop)
+set_prop(wcnss_service, cnss_prop)
+dontaudit wcnss_service default_prop:file r_file_perms;

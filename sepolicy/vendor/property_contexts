@@ -57,4 +57,6 @@ persist.sys.thermal.                    u:object_r:thermal_engine_prop:s0
 sys.thermal.                            u:object_r:thermal_engine_prop:s0
 
 # Wlan
+persist.vendor.cnss-daemon.             u:object_r:cnss_prop:s0
 persist.vendor.wigig.npt.enable         u:object_r:cnss_prop:s0
+vendor.wlan.bdf.path                    u:object_r:cnss_prop:s0

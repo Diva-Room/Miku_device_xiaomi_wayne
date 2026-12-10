@@ -1445,5 +1445,5 @@ vendor/lib64/libtime_genoff.so|1c2de2c94be03bba76cfcf56637037e680d1785d
 # Widevine - from Zebra
 -vendor/apex/com.google.android.widevine.nonupdatable.apex|8f710a6556e7d77cc7c21ed848c455d3abd6d6f1
 
-# Wifi - from Cat S62Pro sdm660_64-user 11 RKQ1.210406.002 1.015.00
-vendor/bin/cnss-daemon|3137d9a479fe6e363896fe77248bcb488fae2c2e
+# Wi-Fi - from Honeywell/hon660/hon660:13/96.00.08/0148:user/release-keys
+vendor/bin/cnss-daemon|57ebe3ed29759bd3ddc105db29fcf360a56ebc08
