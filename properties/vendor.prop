@@ -79,6 +79,8 @@ vendor.audio.adm.buffering.ms=6
 
 # Bluetooth
 bluetooth.hardware.power.operating_voltage_mv=3300
+persist.vendor.qcom.bluetooth.aac_frm_ctl.enabled=true
+persist.vendor.qcom.bluetooth.soc=cherokee
 vendor.qcom.bluetooth.soc=cherokee
 
 # Camera
@@ -135,6 +137,9 @@ vendor.vidc.dec.enable.downscalar=1
 vendor.vidc.enc.disable_bframes=1
 vendor.vidc.enc.disable.pq=true
 
+# DPM
+persist.vendor.dpmhalservice.enable=1
+
 # Perf
 ro.vendor.extension_library=libqti-perfd-client.so
 
@@ -147,6 +152,7 @@ persist.vendor.radio.atfwd.start=true
 persist.vendor.radio.custom_ecc=1
 persist.vendor.radio.mt_sms_ack=30
 persist.vendor.radio.data_con_rprt=1
+persist.vendor.radio.procedure_bytes=SKIP
 persist.vendor.radio.rat_on=combine
 persist.vendor.radio.sib16_support=1
 ro.telephony.default_network=22,22

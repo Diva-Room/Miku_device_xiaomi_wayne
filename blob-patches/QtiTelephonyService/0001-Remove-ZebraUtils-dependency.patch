@@ -1,0 +1,13 @@
+diff --git a/smali/com/qualcomm/qti/telephonyservice/QcRilAudioHalFactory.smali b/smali/com/qualcomm/qti/telephonyservice/QcRilAudioHalFactory.smali
+index a9b454f..4425fea 100644
+--- a/smali/com/qualcomm/qti/telephonyservice/QcRilAudioHalFactory.smali
++++ b/smali/com/qualcomm/qti/telephonyservice/QcRilAudioHalFactory.smali
+@@ -134,7 +134,7 @@
+     .param p0, "context"    # Landroid/content/Context;
+ 
+     .line 72
+-    invoke-static {}, Lcom/zebra/util/ZebraUtils;->getFirstAPILevel()Ljava/util/Optional;
++    invoke-static {}, Ljava/util/Optional;->empty()Ljava/util/Optional;
+ 
+     move-result-object v0
+ 

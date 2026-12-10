@@ -104,8 +104,7 @@ PRODUCT_PACKAGES += \
     gralloc.sdm660 \
     hwcomposer.qcom \
     libdisplayconfig \
-    libgralloc.qti \
-    libtinyxml
+    libgralloc.qti
 
 PRODUCT_PACKAGES += \
     android.hardware.graphics.composer@2.1-service \
@@ -125,8 +124,7 @@ PRODUCT_PACKAGES += \
 
 # DRM
 PRODUCT_PACKAGES += \
-    android.hardware.drm-service.clearkey \
-    libcrypto_shim
+    android.hardware.drm-service.clearkey
 
 # Dynamic Partitions
 PRODUCT_USE_DYNAMIC_PARTITIONS := true
@@ -323,8 +321,6 @@ PRODUCT_COPY_FILES += \
 
 # RIL
 PRODUCT_PACKAGES += \
-    rild \
-    libprotobuf-cpp-full \
     ims-ext-common \
     ims_ext_common.xml \
     qti-telephony-hidl-wrapper \

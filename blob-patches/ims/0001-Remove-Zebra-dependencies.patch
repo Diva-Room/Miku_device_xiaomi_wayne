@@ -1,0 +1,73 @@
+diff --git a/smali/org/codeaurora/ims/ImsRadioHalFactory.smali b/smali/org/codeaurora/ims/ImsRadioHalFactory.smali
+index 780f8e3..16a3b68 100644
+--- a/smali/org/codeaurora/ims/ImsRadioHalFactory.smali
++++ b/smali/org/codeaurora/ims/ImsRadioHalFactory.smali
+@@ -165,7 +165,7 @@
+     .param p3, "context"    # Landroid/content/Context;
+ 
+     .line 57
+-    invoke-static {}, Lcom/zebra/util/ZebraUtils;->getFirstAPILevel()Ljava/util/Optional;
++    invoke-static {}, Ljava/util/Optional;->empty()Ljava/util/Optional;
+ 
+     move-result-object v0
+ 
+diff --git a/smali/org/codeaurora/ims/ImsRadioUtils.smali b/smali/org/codeaurora/ims/ImsRadioUtils.smali
+index 38e9283..d2b2b13 100644
+--- a/smali/org/codeaurora/ims/ImsRadioUtils.smali
++++ b/smali/org/codeaurora/ims/ImsRadioUtils.smali
+@@ -1395,13 +1395,7 @@
+     .end local v6    # "failCause":I
+     :cond_f
+     :goto_2
+-    invoke-static {}, Landroid/telephony/ZTelephonyManager;->getDefaultVoiceOrDefaultSubId()I
+-
+-    move-result v2
+-
+-    invoke-static {v2}, Landroid/telephony/ZTelephonyManager;->isATT(I)Z
+-
+-    move-result v2
++    const/4 v2, 0x0
+ 
+     if-eqz v2, :cond_12
+ 
+@@ -1480,13 +1474,7 @@
+     iput-object v2, v0, Lorg/codeaurora/ims/DriverCallIms;->mMtMultiLineInfo:Lorg/codeaurora/ims/MultiIdentityLineInfo;
+ 
+     .line 341
+-    invoke-static {}, Landroid/telephony/ZTelephonyManager;->getDefaultVoiceOrDefaultSubId()I
+-
+-    move-result v2
+-
+-    invoke-static {v2}, Landroid/telephony/ZTelephonyManager;->isATT(I)Z
+-
+-    move-result v2
++    const/4 v2, 0x0
+ 
+     if-eqz v2, :cond_13
+ 
+diff --git a/smali/org/codeaurora/ims/ImsServiceStateReceiver.smali b/smali/org/codeaurora/ims/ImsServiceStateReceiver.smali
+index 2b3a91c..e27c08c 100644
+--- a/smali/org/codeaurora/ims/ImsServiceStateReceiver.smali
++++ b/smali/org/codeaurora/ims/ImsServiceStateReceiver.smali
+@@ -527,9 +527,7 @@
+     if-eqz v3, :cond_5
+ 
+     .line 125
+-    invoke-static {}, Lcom/zebra/telephony/ZTelephonyManager;->isDSDS()Z
+-
+-    move-result v3
++    const/4 v3, 0x0
+ 
+     if-eqz v3, :cond_4
+ 
+@@ -590,9 +588,7 @@
+ 
+     .line 135
+     :cond_5
+-    invoke-static {}, Lcom/zebra/telephony/ZTelephonyManager;->isDSDS()Z
+-
+-    move-result v3
++    const/4 v3, 0x0
+ 
+     if-eqz v3, :cond_6
+ 

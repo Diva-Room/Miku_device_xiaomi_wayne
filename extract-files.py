@@ -9,7 +9,6 @@ from extract_utils.fixups_blob import (
     blob_fixups_user_type,
 )
 from extract_utils.fixups_lib import (
-    lib_fixup_remove,
     lib_fixups,
     lib_fixups_user_type,
 )
@@ -58,14 +57,9 @@ lib_fixups: lib_fixups_user_type = {
         'vendor.qti.ims.factory@1.0',
         'vendor.qti.hardware.mwqemadapter@1.0',
         'vendor.qti.ims.rcsconfig@1.0',
+        'vendor.qti.ims.rcsconfig@2.0',
         'vendor.qti.imsrtpservice@3.0',
     ): lib_fixup_vendor_suffix,
-    (
-        'libOmxCore',
-        'libsdmutils',
-        'libwfdcommonutils_proprietary',
-        'libwfdmmservice',
-    ): lib_fixup_remove,
 }
 
 _displayservice_ping = (
@@ -99,24 +93,44 @@ blob_fixups: blob_fixups_user_type = {
         .binary_regex_replace(
             b'\xdb\xf8\x00\x10\x08\x9a\x49\x6b\xc6\xe9\x04\x21',
             b'\xdb\xf8\x00\x10\x08\x9a\x89\x6c\xc6\xe9\x04\x21',
-        ),
+        )
+        .remove_needed('libhidltransport.so'),
+    ('vendor/lib/libmmcamera2_stats_modules.so', 'vendor/lib/libvidhance_gyro.so', 'vendor/lib64/hw/fingerprint.fpc.default.so'): blob_fixup()
+        .remove_needed('libhidltransport.so'),
     'vendor/lib/libMiWatermark.so': blob_fixup()
         .add_needed('libpiex_shim.so'),
     'vendor/lib/libmmcamera_faceproc.so': blob_fixup()
         .clear_symbol_version('__aeabi_memcpy')
         .clear_symbol_version('__aeabi_memset')
         .clear_symbol_version('__gnu_Unwind_Find_exidx'),
-    ('system_ext/lib64/lib-imscamera.so', 'system_ext/lib64/lib-imsvideocodec.so'): blob_fixup()
+    'system_ext/lib64/lib-imsvideocodec.so': blob_fixup()
         .add_needed('libgui_shim.so'),
     'vendor/bin/mlipayd@1.1': blob_fixup()
-        .remove_needed('vendor.xiaomi.hardware.mtdservice@1.0.so'),
+        .remove_needed('vendor.xiaomi.hardware.mtdservice@1.0.so')
+        .remove_needed('libhidltransport.so'),
     ('vendor/lib64/libmlipay.so', 'vendor/lib64/libmlipay@1.1.so'): blob_fixup()
         .remove_needed('vendor.xiaomi.hardware.mtdservice@1.0.so')
+        .remove_needed('libhidltransport.so')
         .binary_regex_replace(b'/system/etc/firmware', b'/vendor/firmware'),
     ('vendor/lib64/vendor.xiaomi.hardware.mlipay@1.1.so', 'vendor/lib64/vendor.xiaomi.hardware.mlipay@1.0.so', 'vendor/lib64/libvendor.goodix.hardware.fingerprint@1.0.so', 'vendor/lib64/com.fingerprints.extension@1.0.so'): blob_fixup()
-        .replace_needed('libhidlbase.so', 'libhidlbase-v32.so'),
-    ('vendor/lib64/libwvhidl.so', 'vendor/lib64/mediadrm/libwvdrmengine.so'): blob_fixup()
-        .add_needed('libcrypto_shim.so')
+        .replace_needed('libhidlbase.so', 'libhidlbase-v32.so')
+        .remove_needed('libhidltransport.so')
+        .remove_needed('libhwbinder.so'),
+    ('vendor/lib64/hw/vendor.qti.hardware.soter@1.0-impl.so', 'vendor/lib64/libvendor.goodix.hardware.fingerprint@1.0-service.so'): blob_fixup()
+        .remove_needed('libhidltransport.so')
+        .remove_needed('libhwbinder.so'),
+    'vendor/bin/mm-pp-dpps': blob_fixup()
+        .replace_needed('libtinyxml2.so', 'libtinyxml2_1.so')
+        .remove_needed('libhidltransport.so'),
+    'vendor/etc/izat.conf': blob_fixup()
+        .patch_file('gps/0001-gps-izat-Disable-slim_daemon.patch')
+        .regex_replace('PROCESS_GROUPS=gps wifi inet oem_2901 vendor_ssgtzd', 'PROCESS_GROUPS=gps wifi inet oem_2901'),
+    'system_ext/app/QtiTelephonyService/QtiTelephonyService.apk': blob_fixup()
+        .apktool_patch('blob-patches/QtiTelephonyService'),
+    'system_ext/priv-app/qcrilmsgtunnel/qcrilmsgtunnel.apk': blob_fixup()
+        .apktool_patch('blob-patches/qcrilmsgtunnel'),
+    'system_ext/priv-app/ims/ims.apk': blob_fixup()
+        .apktool_patch('blob-patches/ims'),
 }  # fmt: skip
 
 module = ExtractUtilsModule(

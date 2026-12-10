@@ -1,0 +1,13 @@
+diff --git a/smali/com/qualcomm/qcrilmsgtunnel/QcrilOemhookMsgTunnel.smali b/smali/com/qualcomm/qcrilmsgtunnel/QcrilOemhookMsgTunnel.smali
+index 32017a4..b04738b 100644
+--- a/smali/com/qualcomm/qcrilmsgtunnel/QcrilOemhookMsgTunnel.smali
++++ b/smali/com/qualcomm/qcrilmsgtunnel/QcrilOemhookMsgTunnel.smali
+@@ -2050,7 +2050,7 @@
+     .param p0, "instanceId"    # Ljava/lang/Integer;
+ 
+     .line 215
+-    invoke-static {}, Lcom/zebra/util/ZebraUtils;->getFirstAPILevel()Ljava/util/Optional;
++    invoke-static {}, Ljava/util/Optional;->empty()Ljava/util/Optional;
+ 
+     move-result-object v0
+ 
