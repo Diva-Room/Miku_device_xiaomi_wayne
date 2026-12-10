@@ -112,6 +112,7 @@ ro.surface_flinger.enable_frame_rate_override=false
 ro.surface_flinger.force_hwc_copy_for_virtual_displays=true
 ro.surface_flinger.max_virtual_display_dimension=4096
 ro.surface_flinger.protected_contents=true
+ro.surface_flinger.uclamp.min=580
 
 # Force triple frame buffers
 ro.surface_flinger.max_frame_buffer_acquired_buffers=3
@@ -145,6 +146,8 @@ vendor.vidc.enc.disable.pq=true
 persist.vendor.dpmhalservice.enable=1
 
 # Perf
+debug.hwui.use_hint_manager=true
+debug.sf.enable_adpf_cpu_hint=true
 ro.vendor.extension_library=libqti-perfd-client.so
 
 # Radio

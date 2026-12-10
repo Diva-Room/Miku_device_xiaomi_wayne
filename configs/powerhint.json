@@ -23,6 +23,7 @@
         "1113600",
         "633600"
       ],
+      "DefaultIndex": 3,
       "ResetOnInit": true
     },
     {
@@ -45,8 +46,36 @@
       "Values": [
         "9999999",
         "1747200",
+        "1401600",
         "1113600"
       ],
+      "DefaultIndex": 3,
+      "ResetOnInit": true
+    },
+    {
+      "Name": "CPULittleClusterDownRateLimitUs",
+      "Paths": [
+        "/sys/devices/system/cpu/cpufreq/policy0/schedutil/down_rate_limit_us"
+      ],
+      "Values": [
+        "15000",
+        "5000",
+        "0"
+      ],
+      "DefaultIndex": 1,
+      "ResetOnInit": true
+    },
+    {
+      "Name": "CPUBigClusterDownRateLimitUs",
+      "Paths": [
+        "/sys/devices/system/cpu/cpufreq/policy4/schedutil/down_rate_limit_us"
+      ],
+      "Values": [
+        "20000",
+        "5000",
+        "0"
+      ],
+      "DefaultIndex": 1,
       "ResetOnInit": true
     },
     {
@@ -68,31 +97,13 @@
       ],
       "Values": [
         "647000000",
+        "588000000",
         "465000000",
-        "266000000"
+        "370000000",
+        "266000000",
+        "160000000"
       ],
-      "ResetOnInit": true
-    },
-    {
-      "Name": "GPUForceRailOn",
-      "Paths": [
-        "/sys/class/kgsl/kgsl-3d0/force_rail_on"
-      ],
-      "Values": [
-        "1",
-        "0"
-      ],
-      "ResetOnInit": true
-    },
-    {
-      "Name": "GPUForceClkOn",
-      "Paths": [
-        "/sys/class/kgsl/kgsl-3d0/force_clk_on"
-      ],
-      "Values": [
-        "1",
-        "0"
-      ],
+      "DefaultIndex": 5,
       "ResetOnInit": true
     },
     {
@@ -101,20 +112,10 @@
         "/sys/class/kgsl/kgsl-3d0/idle_timer"
       ],
       "Values": [
-        "10000",
+        "2000",
         "64"
       ],
-      "ResetOnInit": true
-    },
-    {
-      "Name": "UClampForegroundBoost",
-      "Paths": [
-        "/dev/cpuctl/foreground/cpu.uclamp.min"
-      ],
-      "Values": [
-        "30",
-        "0"
-      ],
+      "DefaultIndex": 1,
       "ResetOnInit": true
     },
     {
@@ -124,9 +125,76 @@
       ],
       "Values": [
         "100",
-        "25",
+        "58",
+        "52",
+        "35",
         "0"
       ],
+      "DefaultIndex": 4,
+      "ResetOnInit": true
+    },
+    {
+      "Name": "UClampTopAppLatency",
+      "Paths": [
+        "/dev/cpuctl/top-app/cpu.uclamp.latency_sensitive"
+      ],
+      "Values": [
+        "1",
+        "0"
+      ],
+      "DefaultIndex": 0,
+      "ResetOnInit": true
+    },
+    {
+      "Name": "UClampForegroundBoost",
+      "Paths": [
+        "/dev/cpuctl/foreground/cpu.uclamp.min"
+      ],
+      "Values": [
+        "50",
+        "35",
+        "0"
+      ],
+      "DefaultIndex": 2,
+      "ResetOnInit": true
+    },
+    {
+      "Name": "UClampSystemBoost",
+      "Paths": [
+        "/dev/cpuctl/system/cpu.uclamp.min"
+      ],
+      "Values": [
+        "60",
+        "30",
+        "0"
+      ],
+      "DefaultIndex": 2,
+      "ResetOnInit": true
+    },
+    {
+      "Name": "UClampBgMax",
+      "Paths": [
+        "/dev/cpuctl/background/cpu.uclamp.max"
+      ],
+      "Values": [
+        "30",
+        "60"
+      ],
+      "DefaultIndex": 1,
+      "ResetOnInit": true
+    },
+    {
+      "Name": "CPUBWMinFreq",
+      "Paths": [
+        "/sys/class/devfreq/soc:qcom,cpu-cpu-ddr-bw/min_freq"
+      ],
+      "Values": [
+        "6881",
+        "3879",
+        "2929",
+        "762"
+      ],
+      "DefaultIndex": 3,
       "ResetOnInit": true
     },
     {
@@ -138,6 +206,7 @@
         "0",
         "3"
       ],
+      "DefaultIndex": 1,
       "ResetOnInit": true
     },
     {
@@ -149,6 +218,19 @@
         "0",
         "20"
       ],
+      "DefaultIndex": 1,
+      "ResetOnInit": true
+    },
+    {
+      "Name": "CPUBWHystLength",
+      "Paths": [
+        "/sys/class/devfreq/soc:qcom,cpu-cpu-ddr-bw/bw_hwmon/hyst_length"
+      ],
+      "Values": [
+        "0",
+        "10"
+      ],
+      "DefaultIndex": 1,
       "ResetOnInit": true
     },
     {
@@ -221,7 +303,31 @@
       "PowerHint": "INTERACTION",
       "Node": "UClampTopAppBoost",
       "Duration": 0,
-      "Value": "25"
+      "Value": "58"
+    },
+    {
+      "PowerHint": "INTERACTION",
+      "Node": "UClampForegroundBoost",
+      "Duration": 0,
+      "Value": "35"
+    },
+    {
+      "PowerHint": "INTERACTION",
+      "Node": "UClampSystemBoost",
+      "Duration": 0,
+      "Value": "30"
+    },
+    {
+      "PowerHint": "INTERACTION",
+      "Node": "GPUMinFreq",
+      "Duration": 0,
+      "Value": "465000000"
+    },
+    {
+      "PowerHint": "INTERACTION",
+      "Node": "CPUBWMinFreq",
+      "Duration": 100,
+      "Value": "2929"
     },
     {
       "PowerHint": "INTERACTION",
@@ -232,6 +338,12 @@
     {
       "PowerHint": "INTERACTION",
       "Node": "CPUBWHistMemory",
+      "Duration": 400,
+      "Value": "0"
+    },
+    {
+      "PowerHint": "INTERACTION",
+      "Node": "CPUBWHystLength",
       "Duration": 400,
       "Value": "0"
     },
@@ -263,7 +375,25 @@
       "PowerHint": "LAUNCH",
       "Node": "UClampForegroundBoost",
       "Duration": 1500,
+      "Value": "50"
+    },
+    {
+      "PowerHint": "LAUNCH",
+      "Node": "UClampSystemBoost",
+      "Duration": 1500,
+      "Value": "60"
+    },
+    {
+      "PowerHint": "LAUNCH",
+      "Node": "UClampBgMax",
+      "Duration": 3000,
       "Value": "30"
+    },
+    {
+      "PowerHint": "LAUNCH",
+      "Node": "CPUBWMinFreq",
+      "Duration": 1500,
+      "Value": "6881"
     },
     {
       "PowerHint": "LAUNCH",
@@ -279,21 +409,21 @@
     },
     {
       "PowerHint": "LAUNCH",
-      "Node": "GPUForceClkOn",
+      "Node": "CPUBWHystLength",
       "Duration": 1500,
-      "Value": "1"
+      "Value": "0"
     },
     {
       "PowerHint": "LAUNCH",
-      "Node": "GPUForceRailOn",
+      "Node": "GPUMinFreq",
       "Duration": 1500,
-      "Value": "1"
+      "Value": "647000000"
     },
     {
       "PowerHint": "LAUNCH",
       "Node": "GPUIdleTimer",
       "Duration": 1500,
-      "Value": "10000"
+      "Value": "2000"
     },
     {
       "PowerHint": "EXPENSIVE_RENDERING",
@@ -305,7 +435,7 @@
       "PowerHint": "EXPENSIVE_RENDERING",
       "Node": "GPUMinFreq",
       "Duration": 0,
-      "Value": "465000000"
+      "Value": "647000000"
     },
     {
       "PowerHint": "EXPENSIVE_RENDERING",
@@ -314,10 +444,105 @@
       "Value": "647000000"
     },
     {
+      "PowerHint": "EXPENSIVE_RENDERING",
+      "Node": "CPUBWMinFreq",
+      "Duration": 0,
+      "Value": "6881"
+    },
+    {
+      "PowerHint": "EXPENSIVE_RENDERING",
+      "Node": "UClampTopAppBoost",
+      "Duration": 0,
+      "Value": "58"
+    },
+    {
+      "PowerHint": "EXPENSIVE_RENDERING",
+      "Node": "GPUIdleTimer",
+      "Duration": 0,
+      "Value": "2000"
+    },
+    {
+      "PowerHint": "DISPLAY_UPDATE_IMMINENT",
+      "Node": "CPULittleClusterDownRateLimitUs",
+      "Duration": 100,
+      "Value": "15000"
+    },
+    {
+      "PowerHint": "DISPLAY_UPDATE_IMMINENT",
+      "Node": "CPUBigClusterDownRateLimitUs",
+      "Duration": 100,
+      "Value": "20000"
+    },
+    {
+      "PowerHint": "DISPLAY_INACTIVE",
+      "Node": "CPULittleClusterDownRateLimitUs",
+      "Duration": 0,
+      "Value": "0"
+    },
+    {
+      "PowerHint": "DISPLAY_INACTIVE",
+      "Node": "CPUBigClusterDownRateLimitUs",
+      "Duration": 0,
+      "Value": "0"
+    },
+    {
+      "PowerHint": "DISPLAY_INACTIVE",
+      "Node": "UClampTopAppBoost",
+      "Duration": 0,
+      "Value": "0"
+    },
+    {
+      "PowerHint": "DISPLAY_INACTIVE",
+      "Type": "EndHint",
+      "Value": "DISPLAY_UPDATE_IMMINENT"
+    },
+    {
       "PowerHint": "DOUBLE_TAP_TO_WAKE",
       "Node": "DoubleTapToWake",
       "Duration": 0,
       "Value": "1"
+    }
+  ],
+  "AdpfConfig": [
+    {
+      "Name": "ADPF_DEFAULT",
+      "PID_On": true,
+      "PID_Po": 5.0,
+      "PID_Pu": 3.0,
+      "PID_I": 0.001,
+      "PID_I_Init": 200,
+      "PID_I_High": 512,
+      "PID_I_Low": -120,
+      "PID_Do": 500.0,
+      "PID_Du": 0.0,
+      "SamplingWindow_P": 1,
+      "SamplingWindow_I": 0,
+      "SamplingWindow_D": 1,
+      "UclampMin_On": true,
+      "UclampMin_Init": 180,
+      "UclampMin_LoadUp": 580,
+      "UclampMin_LoadReset": 320,
+      "UclampMin_High": 650,
+      "UclampMin_Low": 0,
+      "ReportingRateLimitNs": 166666660,
+      "TargetTimeFactor": 1.0,
+      "StaleTimeFactor": 10.0,
+      "GpuBoost": false,
+      "HeuristicBoost_On": true,
+      "HBoostModerateJankThreshold": 4,
+      "HBoostOffMaxAvgDurRatio": 4.0,
+      "HBoostSevereJankPidPu": 0.5,
+      "HBoostSevereJankThreshold": 2,
+      "HBoostUclampMinCeilingRange": [650, 860],
+      "HBoostUclampMinFloorRange": [200, 445],
+      "JankCheckTimeFactor": 1.2,
+      "LowFrameRateThreshold": 25,
+      "MaxRecordsNum": 50,
+      "HeuristicRampup": true,
+      "DefaultRampupMult": 1,
+      "HighRampupMult": 4,
+      "UclampMax_EfficientBase": 445,
+      "UclampMax_EfficientOffset": 100
     }
   ]
 }
