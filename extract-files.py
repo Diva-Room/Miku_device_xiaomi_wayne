@@ -97,7 +97,8 @@ blob_fixups: blob_fixups_user_type = {
     ('vendor/lib/libmmcamera2_stats_modules.so', 'vendor/lib/libvidhance_gyro.so', 'vendor/lib64/hw/fingerprint.fpc.default.so'): blob_fixup()
         .remove_needed('libhidltransport.so'),
     'vendor/lib/libMiWatermark.so': blob_fixup()
-        .add_needed('libpiex_shim.so'),
+        .add_needed('libpiex_shim.so')
+        .replace_needed('libdng_sdk.so', 'libdng_sdk_shim.so'),
     'vendor/lib/libmmcamera_faceproc.so': blob_fixup()
         .clear_symbol_version('__aeabi_memcpy')
         .clear_symbol_version('__aeabi_memset')
