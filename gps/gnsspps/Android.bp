@@ -1,25 +1,33 @@
+
 cc_library_shared {
-    name: "libloc_socket",
+
+    name: "libgnsspps",
     vendor: true,
 
     shared_libs: [
         "libutils",
         "libcutils",
-        "liblog",
         "libgps.utils",
+        "liblog",
     ],
 
-    srcs: ["LocSocket.cpp"],
+    srcs: ["gnsspps.c"],
 
     cflags: [
         "-fno-short-enums",
         "-D_ANDROID_",
-    ] + GNSS_CFLAGS,
+    ] + LOCATION_CFLAGS, //# Includes
 
     header_libs: [
-        "libloc_core_headers",
         "libgps.utils_headers",
         "libloc_pla_headers",
-        "liblocation_api_headers",
     ],
+
+}
+
+cc_library_headers {
+
+    name: "libgnsspps_headers",
+    export_include_dirs: ["."],
+    vendor: true,
 }

@@ -19,7 +19,7 @@ cc_library_shared {
     cflags: [
         "-fno-short-enums",
         "-D_ANDROID_",
-    ] + GNSS_CFLAGS,
+    ] + LOCATION_CFLAGS,
 
     header_libs: [
         "libgps.utils_headers",

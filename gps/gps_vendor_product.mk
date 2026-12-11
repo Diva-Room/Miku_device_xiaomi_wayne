@@ -39,6 +39,7 @@ PRODUCT_PACKAGES += libbatching
 PRODUCT_PACKAGES += libgeofencing
 PRODUCT_PACKAGES += libloc_core
 PRODUCT_PACKAGES += libgnss
+PRODUCT_PACKAGES += libgnsspps
 
 PRODUCT_PACKAGES += android.hardware.gnss@2.1-impl-qti
 PRODUCT_PACKAGES += android.hardware.gnss@2.1-service-qti
