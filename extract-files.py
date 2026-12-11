@@ -112,7 +112,7 @@ blob_fixups: blob_fixups_user_type = {
         .remove_needed('vendor.xiaomi.hardware.mtdservice@1.0.so')
         .remove_needed('libhidltransport.so')
         .binary_regex_replace(b'/system/etc/firmware', b'/vendor/firmware'),
-    ('vendor/lib64/vendor.xiaomi.hardware.mlipay@1.1.so', 'vendor/lib64/vendor.xiaomi.hardware.mlipay@1.0.so', 'vendor/lib64/com.fingerprints.extension@1.0.so'): blob_fixup()
+    'vendor/lib64/com.fingerprints.extension@1.0.so': blob_fixup()
         .replace_needed('libhidlbase.so', 'libhidlbase-v32.so')
         .remove_needed('libhidltransport.so')
         .remove_needed('libhwbinder.so'),

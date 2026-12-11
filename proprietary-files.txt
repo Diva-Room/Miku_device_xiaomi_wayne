@@ -1156,8 +1156,6 @@ vendor/bin/mlipayd@1.1|4c30cfd1b32f99ff3043eadca8e7a4b7b9a00c79|035249e2ee388064
 vendor/etc/init/vendor.xiaomi.hardware.mlipay@1.1-service.rc|b5ab5bcd031fe4d9781b5911c0595eaeac8b80ea
 vendor/lib64/libmlipay.so|c988ff04fcd90621cf46d219bdbc7eef341d1ce6|3d78c8a99c9248df20ad7ebc2c9abbd4c579d38c
 vendor/lib64/libmlipay@1.1.so|7d07b19faa36c62babf39a41b2baf8de370d706c|885d0c6eba14c5d2da5e245844bea3c3ae1540af
-vendor/lib64/vendor.xiaomi.hardware.mlipay@1.0.so|bc7d8a07ad566b5c0d37bfc635cdb103d6edfb9e|0c50efd87608bef2f8a06ff25913c54361383c01
-vendor/lib64/vendor.xiaomi.hardware.mlipay@1.1.so|6b43d8b37f59411fe051fb3a8649584f5af0a26c|4da590f72a24e8d6081957dbeed0c49feaa42ccc
 
 # Peripheral manager - from Zebra
 vendor/bin/pm-proxy|41df355eb75dfb69b07083a37c3745dd6d084b36
