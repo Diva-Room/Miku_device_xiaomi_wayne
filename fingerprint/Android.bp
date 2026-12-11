@@ -22,3 +22,8 @@ cc_binary {
     ],
     proprietary: true,
 }
+
+hidl_package_root {
+    name: "vendor.goodix.hardware.fingerprint",
+    path: "device/xiaomi/wayne/fingerprint",
+}
