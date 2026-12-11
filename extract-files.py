@@ -93,6 +93,10 @@ blob_fixups: blob_fixups_user_type = {
             b'\xdb\xf8\x00\x10\x08\x9a\x49\x6b\xc6\xe9\x04\x21',
             b'\xdb\xf8\x00\x10\x08\x9a\x89\x6c\xc6\xe9\x04\x21',
         )
+        .binary_regex_replace(
+            b'\x02\x2d\x15\xd3\xa6\xb1\x20\x68\x80\x6a\xc0\xb3',
+            b'\x02\x2d\x15\xd3\x00\xbf\x20\x68\x80\x6a\xc0\xb3',
+        )
         .remove_needed('libhidltransport.so'),
     ('vendor/lib/libmmcamera2_stats_modules.so', 'vendor/lib/libvidhance_gyro.so', 'vendor/lib64/hw/fingerprint.fpc.default.so'): blob_fixup()
         .remove_needed('libhidltransport.so'),
